@@ -24,6 +24,7 @@ export default [
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'error',
+      'react/prop-types': 'off', // plain JavaScript project, no prop-types library
       eqeqeq: 'error',
       'no-var': 'error',
       'prefer-const': 'error',
