@@ -302,15 +302,10 @@ export function tripReducer(state, action) {
       const unchanged =
         current?.lastModifiedAt === action.sent?.lastModifiedAt &&
         current?.dayId === action.sent?.dayId;
-      let nextData = data;
-      if (current && record) {
-        const { position, dayId, ...item } = { ...current, version: record.version };
-        nextData = applyRecord(data, key, {
-          ...item,
-          position,
-          ...(dayId && { dayId }),
-        });
-      }
+      const nextData =
+        current && record
+          ? applyRecord(data, key, { ...current, version: record.version })
+          : data;
       return {
         ...state,
         data: nextData,
