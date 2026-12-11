@@ -14,11 +14,6 @@ async function start() {
       onUnhandledRequest: 'bypass',
       quiet: true,
     });
-    // Cache what loaded before the worker took control, for offline reloads.
-    const loaded = performance.getEntriesByType('resource').map((entry) => entry.name);
-    const own = loaded.filter((url) => url.startsWith(window.location.origin));
-    const cache = await caches.open('trip-planner-v1');
-    await cache.addAll(['/', ...own]);
   } catch (error) {
     console.warn('Mock server or offline cache unavailable:', error);
   }

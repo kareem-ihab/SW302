@@ -4,4 +4,5 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: { manifest: true }, // sw.js reads it to cache every chunk for offline use
 });
