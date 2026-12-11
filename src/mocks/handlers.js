@@ -4,12 +4,6 @@ import { delay, http, HttpResponse } from 'msw';
 const DB_KEY = 'mock-server:db';
 const LATENCY_MS = 700;
 
-// 'ok' | '500' | '409' - changed from the developer controls in the toolbar
-let mode = 'ok';
-export const setMockMode = (next) => {
-  mode = next;
-};
-
 const readDb = () => JSON.parse(localStorage.getItem(DB_KEY) ?? '{}');
 const writeDb = (db) => localStorage.setItem(DB_KEY, JSON.stringify(db));
 
@@ -33,6 +27,8 @@ function editedBySomeoneElse(key, record, version, dayIds) {
 
 async function handleChange({ request, params }) {
   const { record, base, baseVersion, dayIds } = await request.json();
+  // 'ok' | '500' | '409', chosen in the developer tools of the toolbar
+  const mode = request.headers.get('x-mock-mode');
   await delay(LATENCY_MS);
 
   if (mode === '500') {
@@ -43,7 +39,6 @@ async function handleChange({ request, params }) {
   const db = readDb();
 
   if (mode === '409') {
-    mode = 'ok'; // only once, so "Keep My Version" can succeed
     const server = editedBySomeoneElse(key, record ?? base, baseVersion + 1, dayIds);
     writeDb({ ...db, [key]: server });
     return HttpResponse.json({ server }, { status: 409 });

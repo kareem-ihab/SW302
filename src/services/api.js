@@ -1,12 +1,18 @@
 // Fetch wrappers. MSW answers these requests (see mocks/handlers.js).
 
+// Asks the mock server to misbehave (developer tools only).
+let mockMode = 'ok';
+export const setMockMode = (mode) => {
+  mockMode = mode;
+};
+
 // record = null means "delete". Always resolves to { status, record }.
 export async function pushChange({ key, record, base, baseVersion, dayIds }) {
   const [kind, id] = key.split(':');
   try {
     const response = await fetch(`/api/${kind}/${id}`, {
       method: record ? 'PUT' : 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-mock-mode': mockMode },
       body: JSON.stringify({ record, base, baseVersion, dayIds }),
     });
     if (response.status === 409) {
