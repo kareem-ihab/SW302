@@ -1,4 +1,5 @@
-@import 'tailwindcss';
+/* Only scan src, otherwise class names found in docs/ end up in the CSS. */
+@import 'tailwindcss' source('./');
 
 @custom-variant dark (&:where(.dark, .dark *));
 
