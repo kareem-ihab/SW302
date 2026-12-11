@@ -7,11 +7,10 @@ export function loadTrip() {
     const saved = JSON.parse(localStorage.getItem(TRIP_KEY));
     return isValidSave(saved) ? saved : null;
   } catch {
-    return null; // missing or corrupted: start fresh
+    return null;
   }
 }
 
-// Returns false when storage is full or blocked.
 export function saveTrip({ data, synced, dirty }) {
   try {
     localStorage.setItem(TRIP_KEY, JSON.stringify({ data, synced, dirty }));
@@ -32,7 +31,8 @@ export function readPreference(name, fallback) {
 export function writePreference(name, value) {
   try {
     localStorage.setItem(`trip-planner:${name}`, value);
+    return true;
   } catch {
-    // a lost preference is not a problem
+    return false;
   }
 }

@@ -1,14 +1,13 @@
 export const TAGS = ['Transit', 'Food', 'Sightseeing', 'Hotel'];
 export const OVERPACKED_MINUTES = 720;
 
-// Costs are stored in L.E. and only converted for display (fixed sample rates).
 export const CURRENCIES = {
   EGP: { label: 'L.E.', rate: 1 },
   USD: { label: 'USD', rate: 1 / 50 },
   EUR: { label: 'EUR', rate: 1 / 55 },
 };
 
-export const newId = () => crypto.randomUUID(); // UUID v4
+export const newId = () => crypto.randomUUID();
 
 export function formatMoney(egp, currency) {
   const { label, rate } = CURRENCIES[currency];
@@ -149,7 +148,6 @@ const KINDS = [
   ['Hotel stay by', 'Hotel'],
 ];
 
-// Data for the performance test: `count` realistic activities in 8 columns.
 export function makeSeedTrip(count = 520) {
   const days = [makeDay('Unscheduled Ideas', { unscheduled: true })];
   for (let i = 1; i <= 7; i += 1) days.push(makeDay(`Day ${i}`));

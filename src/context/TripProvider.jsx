@@ -13,9 +13,8 @@ import { makeSampleTrip, newId } from '../utils/helpers.js';
 import { getRecord, initialState, syncedFrom, tripReducer } from './tripReducer.js';
 
 const SYNC_EVERY_MS = 30000;
-const HYDRATE_DELAY_MS = 400; // long enough to see the loading skeleton
+const HYDRATE_DELAY_MS = 400;
 
-// Two contexts: components that only need actions do not re-render on data changes.
 const StateContext = createContext(null);
 const ActionsContext = createContext(null);
 export const useTripState = () => useContext(StateContext);
@@ -28,7 +27,6 @@ export function TripProvider({ children }) {
   const stateRef = useRef(state);
   const busyRef = useRef(false);
 
-  // Hydrate once from localStorage.
   useEffect(() => {
     const timer = setTimeout(() => {
       dispatch({ type: 'HYDRATE', saved: loadTrip() ?? freshSave(makeSampleTrip()) });
@@ -36,13 +34,11 @@ export function TripProvider({ children }) {
     return () => clearTimeout(timer);
   }, []);
 
-  // Persist after every change.
   useEffect(() => {
     stateRef.current = state;
     if (state.data) saveTrip(state);
   }, [state]);
 
-  // Send the oldest queued change. One request at a time.
   const flush = useCallback(async () => {
     const { data, dirty, synced, conflict } = stateRef.current;
     if (busyRef.current || conflict || !dirty.length || !navigator.onLine) return;
@@ -51,7 +47,6 @@ export function TripProvider({ children }) {
     const record = getRecord(data, key);
     const base = synced[key] ?? null;
     if (!record && !base) {
-      // created and removed before the server ever saw it
       dispatch({ type: 'SYNC_OK', key, record: null, sent: null });
       return;
     }
@@ -80,12 +75,10 @@ export function TripProvider({ children }) {
     }
   }, []);
 
-  // Sync as soon as something is queued (optimistic: the UI has already changed).
   useEffect(() => {
     flush();
   }, [flush, state.dirty, state.conflict]);
 
-  // Background sync: on reconnect and every 30 seconds.
   useEffect(() => {
     window.addEventListener('online', flush);
     const timer = setInterval(flush, SYNC_EVERY_MS);
@@ -95,7 +88,6 @@ export function TripProvider({ children }) {
     };
   }, [flush]);
 
-  // dispatch never changes, so these functions are stable for the app's lifetime.
   const actions = useMemo(() => {
     const send = (type, payload) =>
       dispatch({ type, now: new Date().toISOString(), ...payload });

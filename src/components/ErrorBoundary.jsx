@@ -1,6 +1,5 @@
 import { Component } from 'react';
 
-// Error boundaries still have to be class components.
 export default class ErrorBoundary extends Component {
   state = { error: null };
 

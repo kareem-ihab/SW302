@@ -3,7 +3,6 @@ import { useTripActions, useTripState } from '../context/TripProvider.jsx';
 import { filterCards } from '../utils/helpers.js';
 import DayColumn from './DayColumn.jsx';
 
-// Keep keyboard focus on a card after a button moved it somewhere else.
 function refocus(cardId, direction) {
   setTimeout(() => {
     const find = () =>
@@ -12,7 +11,6 @@ function refocus(cardId, direction) {
       find().focus();
       return;
     }
-    // The card is outside a virtualized window: scroll the lists to the end.
     document.querySelectorAll('[data-virtual-list]').forEach((list) => {
       if (direction === 'left' || direction === 'right')
         list.scrollTop = list.scrollHeight;

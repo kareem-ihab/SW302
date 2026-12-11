@@ -7,7 +7,6 @@ import './index.css';
 
 async function start() {
   try {
-    // MSW is a large library, so it gets its own chunk.
     const { worker } = await import('./mocks/browser.js');
     await worker.start({
       serviceWorker: { url: '/sw.js' },

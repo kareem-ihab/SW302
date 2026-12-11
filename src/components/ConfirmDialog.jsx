@@ -3,7 +3,6 @@ import { useEffect, useId, useRef } from 'react';
 const FOCUSABLE =
   'button, input, select, textarea, [href], [tabindex]:not([tabindex="-1"])';
 
-// Shared modal shell: traps Tab, closes on Escape, restores focus afterwards.
 export function Dialog({ title, onClose, role = 'dialog', children }) {
   const ref = useRef(null);
   const closeRef = useRef(onClose);

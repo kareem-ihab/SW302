@@ -1,4 +1,3 @@
-// A pretend server. Its "database" lives in localStorage.
 import { delay, http, HttpResponse } from 'msw';
 
 const DB_KEY = 'mock-server:db';
@@ -7,7 +6,6 @@ const LATENCY_MS = 700;
 const readDb = () => JSON.parse(localStorage.getItem(DB_KEY) ?? '{}');
 const writeDb = (db) => localStorage.setItem(DB_KEY, JSON.stringify(db));
 
-// Pretend another user edited the same item before us.
 function editedBySomeoneElse(key, record, version, dayIds) {
   const changed = {
     ...record,
@@ -27,7 +25,6 @@ function editedBySomeoneElse(key, record, version, dayIds) {
 
 async function handleChange({ request, params }) {
   const { record, base, baseVersion, dayIds } = await request.json();
-  // 'ok' | '500' | '409', chosen in the developer tools of the toolbar
   const mode = request.headers.get('x-mock-mode');
   await delay(LATENCY_MS);
 
@@ -44,12 +41,10 @@ async function handleChange({ request, params }) {
     return HttpResponse.json({ server }, { status: 409 });
   }
 
-  // Real version check: reject writes that are based on an old version.
   if (db[key] && db[key].version !== baseVersion) {
     return HttpResponse.json({ server: db[key] }, { status: 409 });
   }
 
-  // Otherwise last write wins.
   if (!record) {
     delete db[key];
     writeDb(db);

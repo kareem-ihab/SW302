@@ -35,8 +35,8 @@ export default function Header({ currency, onCurrency, theme, onTheme }) {
   const over = spend - data.budget;
 
   return (
-    <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-300 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
-      <h1 className="text-xl font-bold">
+    <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-teal-900 bg-teal-800 px-4 py-3 text-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+      <h1 className="text-xl font-bold text-white">
         <InlineEditor value={data.meta.name} label="trip name" onSave={renameTrip} />
       </h1>
       <p className="text-sm">

@@ -1,12 +1,8 @@
-// Fetch wrappers. MSW answers these requests (see mocks/handlers.js).
-
-// Asks the mock server to misbehave (developer tools only).
 let mockMode = 'ok';
 export const setMockMode = (mode) => {
   mockMode = mode;
 };
 
-// record = null means "delete". Always resolves to { status, record }.
 export async function pushChange({ key, record, base, baseVersion, dayIds }) {
   const [kind, id] = key.split(':');
   try {
@@ -23,14 +19,15 @@ export async function pushChange({ key, record, base, baseVersion, dayIds }) {
     const body = await response.json();
     return { status: 'ok', record: body.record };
   } catch {
-    return { status: 'offline' }; // keep it queued and retry later
+    return { status: 'offline' };
   }
 }
 
 export async function resetServer() {
   try {
     await fetch('/api/reset', { method: 'POST' });
+    return true;
   } catch {
-    // nothing to reset if the mock server is not reachable
+    return false;
   }
 }

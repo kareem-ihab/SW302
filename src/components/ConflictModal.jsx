@@ -17,7 +17,6 @@ export default function ConflictModal({ local, server, days, onKeepMine, onUseSe
         ['Archived', (item) => (item.archived ? 'Yes' : 'No')],
       ];
 
-  // Escape keeps the local draft (nothing the user typed is lost).
   return (
     <Dialog title="Sync conflict" onClose={onKeepMine}>
       <p className="mb-3 text-sm">

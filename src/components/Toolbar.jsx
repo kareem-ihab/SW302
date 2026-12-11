@@ -36,7 +36,7 @@ export default function Toolbar({
     });
 
   return (
-    <div className="flex flex-col gap-2 px-4 pt-3">
+    <div className="flex flex-col gap-2 border-b border-slate-200 bg-white/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/40">
       <div className="flex flex-wrap items-center gap-2">
         <input
           type="search"

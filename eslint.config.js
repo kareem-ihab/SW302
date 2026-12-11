@@ -24,11 +24,18 @@ export default [
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'error',
-      'react/prop-types': 'off', // plain JavaScript project, no prop-types library
+      'react/prop-types': 'off',
       eqeqeq: 'error',
       'no-var': 'error',
       'prefer-const': 'error',
       'no-unused-vars': 'error',
+      'jsx-a11y/no-noninteractive-element-interactions': [
+        'error',
+        {
+          section: ['onDragOver', 'onDragLeave', 'onDrop'],
+          article: ['onDragStart'],
+        },
+      ],
     },
   },
   { files: ['public/sw.js'], languageOptions: { globals: globals.serviceworker } },

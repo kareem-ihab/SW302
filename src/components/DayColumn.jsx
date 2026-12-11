@@ -9,11 +9,10 @@ import ActivityCard from './ActivityCard.jsx';
 import InlineEditor from './InlineEditor.jsx';
 
 const VIRTUALIZE_ABOVE = 30;
-const ROW = 136; // card height (128px) + gap (8px)
+const ROW = 136;
 const VIEWPORT = 544;
 const OVERSCAN = 4;
 
-// Custom windowing: only the rows near the scroll position are in the DOM.
 function CardList({ cards, label, renderCard }) {
   const [scrollTop, setScrollTop] = useState(0);
   const virtual = cards.length > VIRTUALIZE_ABOVE;
@@ -86,8 +85,6 @@ function DayColumn({
   };
 
   return (
-    // Mouse drag only; keyboard users have the move buttons on every card.
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <section
       data-day-id={day.id}
       aria-label={day.title}
@@ -102,8 +99,8 @@ function DayColumn({
       onDrop={handleDrop}
       className={`flex w-72 shrink-0 flex-col gap-2 self-start rounded-lg border-2 p-2 ${
         dragOver
-          ? 'border-dashed border-blue-600 bg-blue-100 dark:bg-blue-950'
-          : 'border-transparent bg-slate-200 dark:bg-slate-900'
+          ? 'border-dashed border-teal-600 bg-teal-100 dark:bg-teal-950'
+          : 'border border-slate-200 bg-[#edf3f1] shadow-sm dark:border-slate-700 dark:bg-slate-900'
       }`}
     >
       <header className="flex flex-col gap-1">
@@ -164,7 +161,6 @@ function DayColumn({
   );
 }
 
-// Filtering makes new arrays, so compare `visible` item by item.
 function sameProps(prev, next) {
   return Object.keys(next).every((key) =>
     key === 'visible'

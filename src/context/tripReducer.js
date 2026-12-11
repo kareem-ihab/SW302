@@ -1,9 +1,3 @@
-// All trip changes happen here. The reducer is pure: ids and timestamps come in actions.
-//
-// data   : what the user sees { meta, budget, days, cardsByDay }
-// synced : last copy the server confirmed, by key ("card:<id>" / "day:<id>")
-// dirty  : keys that still have to be sent to the server (the offline queue)
-
 const HISTORY_LIMIT = 50;
 
 export const initialState = {
@@ -17,7 +11,6 @@ export const initialState = {
   announcement: '',
 };
 
-// The server-shaped copy of one day or card, or null if it does not exist.
 export function getRecord(data, key) {
   const [kind, id] = key.split(':');
   if (kind === 'day') {
@@ -31,7 +24,6 @@ export function getRecord(data, key) {
   return null;
 }
 
-// key -> signature that changes whenever that day or card is changed
 function signatures(data) {
   const map = new Map();
   for (const day of data.days) map.set(`day:${day.id}`, day.lastModifiedAt);
@@ -58,7 +50,6 @@ export function syncedFrom(data) {
 
 const addDirty = (dirty, keys) => [...new Set([...dirty, ...keys])];
 
-// A user change: remember the old data for undo and queue what changed.
 function commit(state, data, announcement = '') {
   return {
     ...state,
@@ -78,7 +69,6 @@ function findCard(data, cardId) {
   return null;
 }
 
-// Only the columns that change get a new array, so other columns do not re-render.
 function setColumn(data, dayId, cards) {
   return { ...data, cardsByDay: { ...data.cardsByDay, [dayId]: cards } };
 }
@@ -121,7 +111,6 @@ function move(state, cardId, toDayId, index, now) {
   );
 }
 
-// Put one day or card back to a given server record (null = it should not exist).
 function applyRecord(data, key, record) {
   const [kind, id] = key.split(':');
 
@@ -147,12 +136,10 @@ function applyRecord(data, key, record) {
   return { ...data, days, cardsByDay };
 }
 
-// Undo a change the server rejected with HTTP 500.
 function rollback(state, key) {
   let { data } = state;
   const removed = [key];
 
-  // A new day that failed to save may already hold cards: send them back first.
   if (key.startsWith('day:') && !state.synced[key]) {
     for (const card of data.cardsByDay[key.slice(4)] ?? []) {
       const cardKey = `card:${card.id}`;
@@ -162,7 +149,6 @@ function rollback(state, key) {
   }
   data = applyRecord(data, key, state.synced[key] ?? null);
 
-  // Drop undo steps that would now change nothing.
   const past = [...state.past];
   while (past.length && changedKeys(past.at(-1), data).length === 0) past.pop();
 
@@ -262,7 +248,6 @@ export function tripReducer(state, action) {
     case 'DELETE_CARD':
       return commit(state, removeCard(data, action.cardId), 'Activity deleted.');
 
-    // Drag and drop: place the card before/after another card, or at the end.
     case 'DROP_CARD': {
       const { cardId, toDayId, targetId, after } = action;
       if (cardId === targetId) return state;
@@ -272,7 +257,6 @@ export function tripReducer(state, action) {
       return move(state, cardId, toDayId, index, now);
     }
 
-    // Keyboard buttons: up/down inside a day, left/right between days.
     case 'NUDGE_CARD': {
       const found = findCard(data, action.cardId);
       if (!found) return state;
@@ -297,7 +281,6 @@ export function tripReducer(state, action) {
 
     case 'SYNC_OK': {
       const { key, record } = action;
-      // Was the item changed again while the request was in flight?
       const current = getRecord(data, key);
       const unchanged =
         current?.lastModifiedAt === action.sent?.lastModifiedAt &&
@@ -322,7 +305,6 @@ export function tripReducer(state, action) {
 
     case 'RESOLVE_CONFLICT': {
       const { key, server } = state.conflict;
-      // Either way we now know the server's version.
       const synced = { ...state.synced, [key]: server };
       if (action.keepMine) {
         return { ...state, synced, conflict: null, dirty: [...state.dirty] };

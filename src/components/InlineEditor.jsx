@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Click the text to edit it. Enter or leaving the field saves, Escape cancels.
 export default function InlineEditor({ value, label, onSave, className = '' }) {
-  const [draft, setDraft] = useState(null); // null = not editing
+  const [draft, setDraft] = useState(null);
   const inputRef = useRef(null);
   const buttonRef = useRef(null);
   const refocus = useRef(false);

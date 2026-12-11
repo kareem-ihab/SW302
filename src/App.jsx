@@ -16,7 +16,6 @@ import {
   writeFilters,
 } from './utils/helpers.js';
 
-// Code splitting: these two are downloaded only when first needed.
 const ActivityDetailModal = lazy(() => import('./components/ActivityDetailModal.jsx'));
 const ConflictModal = lazy(() => import('./components/ConflictModal.jsx'));
 
@@ -51,7 +50,6 @@ function Bomb() {
   throw new Error('Test crash from the developer tools');
 }
 
-// Filters live in React state and are mirrored to the URL, in both directions.
 function useUrlFilters() {
   const [filters, setFilters] = useState(() => readFilters(window.location.search));
 
@@ -65,7 +63,6 @@ function useUrlFilters() {
     const { pathname, search } = window.location;
     const next = writeFilters(search, filters);
     if (next === search) return;
-    // Tag clicks get a history entry (Back works); typing does not.
     const tagsChanged = String(readFilters(search).tags) !== String(filters.tags);
     window.history[tagsChanged ? 'pushState' : 'replaceState'](null, '', pathname + next);
   }, [filters]);
@@ -78,11 +75,9 @@ function useShortcuts({ undo, redo, quickAdd }) {
     const onKeyDown = (event) => {
       const key = event.key.toLowerCase();
       const mod = event.ctrlKey || event.metaKey;
-      // Alt+N is a spare, because most browsers keep Ctrl/Cmd+N for a new window.
       const isNew =
         key === 'n' ? mod || event.altKey : event.altKey && event.code === 'KeyN';
       if (!isNew && !(mod && (key === 'z' || key === 'y'))) return;
-      // Leave typing fields and open dialogs alone.
       const typing = event.target.closest?.(
         'input, textarea, select, [contenteditable="true"]',
       );
@@ -104,11 +99,10 @@ export default function App() {
   const [theme, setTheme] = useState(() => readPreference('theme', 'light'));
   const [currency, setCurrency] = useState(() => readPreference('currency', 'EGP'));
   const [mockMode, setMode] = useState('ok');
-  const [modal, setModal] = useState(null); // { mode, cardId?, dayId? }
+  const [modal, setModal] = useState(null);
   const [confirm, setConfirm] = useState(null);
   const [crash, setCrash] = useState(false);
 
-  // Lets the stable callbacks below read current data without being re-created.
   const dataRef = useRef(data);
   useEffect(() => {
     dataRef.current = data;
@@ -127,7 +121,6 @@ export default function App() {
     setMockMode(mockMode);
   }, [mockMode]);
 
-  // The 409 mode only fires once, so show "Normal" again.
   if (conflict && mockMode === '409') setMode('ok');
 
   const onView = useCallback((cardId) => setModal({ mode: 'view', cardId }), []);

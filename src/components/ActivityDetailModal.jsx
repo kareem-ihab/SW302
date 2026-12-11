@@ -107,7 +107,6 @@ function ActivityForm({ card, days, dayId, onSave, onClose }) {
   );
 }
 
-// mode: 'view' | 'edit' | 'new'
 export default function ActivityDetailModal({
   mode: initialMode,
   card,

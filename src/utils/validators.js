@@ -1,6 +1,5 @@
 import { TAGS } from './helpers.js';
 
-// Takes the form's string values; returns clean values and a map of error messages.
 export function validateActivity(form) {
   const errors = {};
   const title = form.title.trim();
